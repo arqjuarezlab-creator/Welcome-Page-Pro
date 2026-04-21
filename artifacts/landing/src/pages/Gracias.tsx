@@ -1,13 +1,37 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { CheckCircle2, ArrowLeft, Twitter, Linkedin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, ArrowLeft, Twitter, Linkedin } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
+const stages = [
+  "Analizando estructura HTML...",
+  "Midiendo Core Web Vitals...",
+  "Evaluando SEO técnico...",
+  "Revisando accesibilidad...",
+  "Comparando con tu industria...",
+  "Generando plan de acción...",
+  "✓ Análisis completado — revisa tu correo"
+];
+
 export default function Gracias() {
+  const [currentStage, setCurrentStage] = useState(0);
+
   useEffect(() => {
-    document.title = "¡Gracias! | Aurora";
+    document.title = "¡Tu auditoría está en camino! | Aurora";
     window.scrollTo(0, 0);
+
+    const interval = setInterval(() => {
+      setCurrentStage((prev) => {
+        if (prev < stages.length - 1) {
+          return prev + 1;
+        }
+        clearInterval(interval);
+        return prev;
+      });
+    }, 1500);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -29,27 +53,45 @@ export default function Gracias() {
           transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
           className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 text-primary"
         >
-          <CheckCircle2 className="w-10 h-10" />
+          {currentStage === stages.length - 1 ? (
+            <Check className="w-10 h-10" />
+          ) : (
+            <div className="w-10 h-10 rounded-full border-4 border-primary border-t-transparent animate-spin" />
+          )}
         </motion.div>
 
         <h1 className="text-4xl font-serif font-bold text-foreground mb-4">
-          ¡Solicitud Recibida!
+          Tu auditoría está en camino
         </h1>
         <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-          Hemos enviado la confirmación a tu correo. Nuestro equipo revisará tu información y nos pondremos en contacto en las próximas 24 horas.
+          Te enviamos el reporte completo a tu correo en 2 minutos. Mientras tanto, mira lo que estamos analizando:
         </p>
 
-        <div className="bg-background rounded-2xl p-6 border border-border/50 mb-8 text-left">
-          <h3 className="font-bold text-foreground mb-2">Mientras esperas...</h3>
+        <div className="bg-background rounded-2xl p-6 border border-border/50 mb-8 text-left min-h-[80px] flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStage}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className={`font-mono text-sm ${currentStage === stages.length - 1 ? 'text-primary font-bold' : 'text-muted-foreground'}`}
+            >
+              {stages[currentStage]}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="bg-secondary/20 rounded-2xl p-6 border border-border/50 mb-8 text-left">
+          <h3 className="font-bold text-foreground mb-2">Mientras tanto, comparte Aurora</h3>
           <p className="text-sm text-muted-foreground mb-4">
-            Comparte con tu red que estás a punto de transformar tu negocio. 
+            Ayuda a otros fundadores a encontrar sus fugas de conversión.
           </p>
           <div className="flex gap-3">
-            <Button variant="outline" className="flex-1 gap-2">
+            <Button variant="outline" className="flex-1 gap-2 border-[#1DA1F2]/20 hover:bg-[#1DA1F2]/5 hover:text-[#1DA1F2]">
               <Twitter className="w-4 h-4 text-[#1DA1F2]" />
               Twitter
             </Button>
-            <Button variant="outline" className="flex-1 gap-2">
+            <Button variant="outline" className="flex-1 gap-2 border-[#0A66C2]/20 hover:bg-[#0A66C2]/5 hover:text-[#0A66C2]">
               <Linkedin className="w-4 h-4 text-[#0A66C2]" />
               LinkedIn
             </Button>

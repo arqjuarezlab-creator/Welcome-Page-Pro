@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Twitter, Linkedin, Instagram, Github } from "lucide-react";
+import { ArrowRight, Twitter, Linkedin, Instagram } from "lucide-react";
 
 export function Footer() {
   return (
@@ -16,7 +16,7 @@ export function Footer() {
               <span className="font-serif font-bold text-xl tracking-tight text-background">Aurora</span>
             </Link>
             <p className="text-muted/60 mb-6 text-sm leading-relaxed">
-              Elevando marcas excepcionales a través de diseño, estrategia y tecnología sin compromisos. El amanecer de tu próximo gran proyecto.
+              El agente IA que audita tu sitio web y encuentra tus fugas de conversión en 3 minutos.
             </p>
             <div className="flex items-center gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary transition-colors text-background">
@@ -32,47 +32,45 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-background mb-6">Navegación</h4>
+            <h4 className="font-semibold text-background mb-6">Producto</h4>
             <ul className="space-y-4">
-              <li><a href="#servicios" className="text-muted/60 hover:text-primary transition-colors text-sm">Servicios</a></li>
-              <li><a href="#nosotros" className="text-muted/60 hover:text-primary transition-colors text-sm">Nosotros</a></li>
-              <li><a href="#testimonios" className="text-muted/60 hover:text-primary transition-colors text-sm">Testimonios</a></li>
+              <li><a href="#como-funciona" className="text-muted/60 hover:text-primary transition-colors text-sm">Cómo funciona</a></li>
+              <li><a href="#que-analiza" className="text-muted/60 hover:text-primary transition-colors text-sm">Qué analiza</a></li>
               <li><a href="#precios" className="text-muted/60 hover:text-primary transition-colors text-sm">Precios</a></li>
+              <li><a href="#faq" className="text-muted/60 hover:text-primary transition-colors text-sm">FAQ</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold text-background mb-6">Legal</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="text-muted/60 hover:text-primary transition-colors text-sm">Términos de servicio</a></li>
-              <li><a href="#" className="text-muted/60 hover:text-primary transition-colors text-sm">Privacidad</a></li>
-              <li><a href="#" className="text-muted/60 hover:text-primary transition-colors text-sm">Cookies</a></li>
+              <li><a href="#legal" className="text-muted/60 hover:text-primary transition-colors text-sm">Términos de servicio</a></li>
+              <li><a href="#legal" className="text-muted/60 hover:text-primary transition-colors text-sm">Privacidad</a></li>
+              <li><a href="#legal" className="text-muted/60 hover:text-primary transition-colors text-sm">Cookies</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-background mb-6">Newsletter</h4>
-            <p className="text-muted/60 text-sm mb-4">
-              Suscríbete para recibir estrategias de crecimiento exclusivas.
-            </p>
+            <h4 className="font-semibold text-background mb-6">Recibe la guía: "10 fugas de conversión que casi todos los sitios tienen"</h4>
             <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
               <Input 
                 type="email" 
                 placeholder="tu@email.com" 
                 className="bg-background/10 border-background/20 text-background placeholder:text-muted/40 focus-visible:ring-primary"
               />
-              <Button type="submit" variant="default">
-                <ArrowRight className="w-4 h-4" />
+              <Button type="submit" variant="default" className="shrink-0">
+                Quiero la guía
               </Button>
             </form>
           </div>
         </div>
 
         <div className="pt-8 border-t border-background/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted/40">
-          <p>© {new Date().getFullYear()} Aurora Agency. Todos los derechos reservados.</p>
-          <p className="flex items-center gap-1">
-            Diseñado con precisión en CDMX.
-          </p>
+          <p>© {new Date().getFullYear()} Aurora. Todos los derechos reservados.</p>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-chart-2" />
+            <p>Hecho en México</p>
+          </div>
         </div>
       </div>
     </footer>

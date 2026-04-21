@@ -9,13 +9,16 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { ReportPreview } from "@/components/sections/ReportPreview";
+import { Team } from "@/components/sections/Team";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "Aurora | Tu ventaja injusta digital";
+    document.title = "Aurora | Auditoría Web IA";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Estrategia, diseño y tecnología de clase mundial para fundadores que se niegan a ser ignorados.');
+      metaDesc.setAttribute('content', 'El agente IA que audita tu sitio web y encuentra tus fugas de conversión en 3 minutos.');
     }
   }, []);
 
@@ -25,9 +28,12 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <SocialProof />
+        <HowItWorks />
         <Features />
+        <ReportPreview />
         <InteractiveQuiz />
         <Testimonials />
+        <Team />
         <Pricing />
         <FAQ />
         <FinalCTA />

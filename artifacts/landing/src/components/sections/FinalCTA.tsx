@@ -1,9 +1,21 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { ArrowRight } from "lucide-react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 
 export function FinalCTA() {
+  const [, setLocation] = useLocation();
+  const [url, setUrl] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (url.trim()) {
+      setLocation("/gracias");
+    }
+  };
+
   return (
     <section className="py-24 md:py-32 relative overflow-hidden bg-foreground">
       {/* Abstract Background */}
@@ -19,8 +31,7 @@ export function FinalCTA() {
             viewport={{ once: true }}
             className="text-5xl md:text-7xl font-serif font-bold text-background mb-8 leading-tight"
           >
-            Tu competencia ya está evolucionando. <br/>
-            <span className="text-primary italic">¿Y tú?</span>
+            Tu sitio tiene problemas que no estás viendo.
           </motion.h2>
           
           <motion.p 
@@ -30,7 +41,7 @@ export function FinalCTA() {
             transition={{ delay: 0.1 }}
             className="text-xl text-muted/80 mb-12 max-w-2xl mx-auto font-light"
           >
-            Cada día que pasas con una presencia digital mediocre, es dinero que dejas en la mesa. Hablemos hoy, antes de que cerremos cupos este mes.
+            Aurora los encuentra en 3 minutos. Y te dice cómo arreglarlos.
           </motion.p>
 
           <motion.div
@@ -38,18 +49,26 @@ export function FinalCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="w-full max-w-xl mx-auto"
           >
-            <Link href="#precios">
-              <Button size="lg" className="rounded-full h-16 px-10 text-lg group w-full sm:w-auto text-primary-foreground bg-primary hover:bg-primary/90">
-                Agendar Llamada Estratégica
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3">
+              <Input
+                type="url"
+                placeholder="https://tu-sitio.com"
+                required
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                className="h-16 text-lg rounded-full px-6 flex-1 shadow-sm border-background/20 bg-background/10 text-background placeholder:text-background/50 focus-visible:ring-primary"
+              />
+              <Button size="lg" type="submit" className="rounded-full h-16 px-8 text-lg group w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all duration-300 whitespace-nowrap text-primary-foreground bg-primary hover:bg-primary/90">
+                Auditar gratis
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-            </Link>
+            </form>
           </motion.div>
           
           <p className="mt-8 text-muted/60 text-sm">
-            Solo aceptamos 3 proyectos nuevos por mes para garantizar calidad.
+            Cada día que pasa, sigues perdiendo visitas y ventas que no sabías que estabas perdiendo.
           </p>
         </div>
       </div>

@@ -25,10 +25,10 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Servicios", href: "#servicios" },
-    { name: "Nosotros", href: "#nosotros" },
-    { name: "Testimonios", href: "#testimonios" },
+    { name: "Cómo funciona", href: "#como-funciona" },
+    { name: "Qué analiza", href: "#que-analiza" },
     { name: "Precios", href: "#precios" },
+    { name: "FAQ", href: "#faq" },
   ];
 
   return (
@@ -68,10 +68,10 @@ export function Navbar() {
 
             <div className="hidden md:flex items-center gap-4">
               <Button variant="ghost" className="text-sm font-medium">
-                Iniciar sesión
+                Entrar
               </Button>
               <Button className="rounded-full group">
-                Comenzar ahora
+                Auditar mi sitio
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
@@ -107,10 +107,10 @@ export function Navbar() {
               ))}
               <div className="flex flex-col gap-2 mt-4">
                 <Button variant="outline" className="w-full justify-center">
-                  Iniciar sesión
+                  Entrar
                 </Button>
                 <Button className="w-full justify-center">
-                  Comenzar ahora
+                  Auditar mi sitio
                 </Button>
               </div>
             </nav>

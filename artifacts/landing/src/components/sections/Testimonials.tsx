@@ -3,31 +3,31 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Aurora no solo rediseñó nuestra plataforma, redefinió nuestra estrategia. Nuestra conversión aumentó un 140% en el primer mes tras el lanzamiento. Increíble equipo.",
-    author: "María Fernández",
-    role: "CEO & Fundadora",
-    company: "FinTech Latam",
+    quote: "Subimos 31% en velocidad después de aplicar las 5 recomendaciones top.",
+    author: "Mariana G.",
+    role: "Fundadora",
+    company: "Velo Studio, CDMX",
     image: "https://i.pravatar.cc/150?img=32"
   },
   {
-    quote: "Pasamos meses con otras agencias perdiendo el tiempo. Con Aurora, tuvimos un producto hermoso y funcional en el mercado en semanas. Valen cada centavo.",
-    author: "Carlos Ruiz",
-    role: "Director de Producto",
-    company: "SaludDigital",
+    quote: "Aurora encontró un problema de SEO que llevaba 8 meses costándonos tráfico.",
+    author: "Carlos R.",
+    role: "Director",
+    company: "Casa Tinta, Monterrey",
     image: "https://i.pravatar.cc/150?img=11"
   },
   {
-    quote: "Entendieron la visión desde el minuto uno. El nivel de detalle y sofisticación que le aportaron a nuestra marca nos permitió cerrar nuestra ronda semilla sin esfuerzo.",
-    author: "Sofía Mendoza",
-    role: "Cofundadora",
-    company: "EcoLogistics",
+    quote: "Pasé de reportes de 80 páginas que nadie leía a 7 acciones claras.",
+    author: "Ana P.",
+    role: "Marketing",
+    company: "Lumen, Guadalajara",
     image: "https://i.pravatar.cc/150?img=44"
   }
 ];
 
 export function Testimonials() {
   return (
-    <section id="testimonios" className="py-24 md:py-32 bg-background border-t border-border/50">
+    <section id="testimonios" className="py-24 md:py-32 bg-background border-y border-border/50">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16 md:mb-24">
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
@@ -64,7 +64,7 @@ export function Testimonials() {
                 />
                 <div>
                   <h4 className="font-bold text-foreground">{testimonial.author}</h4>
-                  <p className="text-sm text-muted-foreground">{testimonial.role}, {testimonial.company}</p>
+                  <p className="text-sm text-muted-foreground">{testimonial.role} - {testimonial.company}</p>
                 </div>
               </div>
             </motion.div>

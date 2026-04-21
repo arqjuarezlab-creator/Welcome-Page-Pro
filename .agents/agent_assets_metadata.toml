@@ -1,0 +1,44 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "VCmAMXHFzyCRwK4Xzc6bu"
+uri = "file://artifacts/landing/public/images/hero-abstract.png"
+type = "image"
+title = "AI scanning website hero"
+
+[[generated]]
+id = "D12kGR9PBlGq6Oh-V9zTF"
+uri = "file://artifacts/landing/public/images/founder-1.png"
+type = "image"
+title = "Latam founder portrait 1"
+
+[[generated]]
+id = "5J7VjLLt-rS0m7I89SyA3"
+uri = "file://artifacts/landing/public/images/founder-2.png"
+type = "image"
+title = "Latam founder portrait 2"
+
+[[generated]]
+id = "_eoT201zQuV5pfWSvbwm1"
+uri = "file://artifacts/landing/public/images/founder-3.png"
+type = "image"
+title = "Latam founder portrait 3"
+
+[[generated]]
+id = "1KtxoClj7RYqIsJ5GEzOQ"
+uri = "file://artifacts/landing/public/images/team-1.png"
+type = "image"
+title = "CEO portrait photo"
+
+[[generated]]
+id = "3DtlbnceDwblF__ru0DPK"
+uri = "file://artifacts/landing/public/images/team-2.png"
+type = "image"
+title = "CTO portrait photo"
+
+[[generated]]
+id = "KumuGCHP9Ff8wGy8dces3"
+uri = "file://artifacts/landing/public/images/team-3.png"
+type = "image"
+title = "Design lead portrait photo"

@@ -1,9 +1,21 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star } from "lucide-react";
-import { Link } from "wouter";
+import { Input } from "@/components/ui/input";
+import { ArrowRight, Star, ShieldCheck } from "lucide-react";
+import { useLocation } from "wouter";
 
 export function Hero() {
+  const [, setLocation] = useLocation();
+  const [url, setUrl] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (url.trim()) {
+      setLocation("/gracias");
+    }
+  };
+
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden bg-background">
       {/* Background Elements */}
@@ -22,7 +34,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 text-secondary-foreground border border-border/50 backdrop-blur-sm mb-8 text-sm font-medium shadow-sm"
           >
             <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
-            Cupos limitados para este mes — 3 lugares restantes
+            Análisis con IA en menos de 3 minutos
           </motion.div>
 
           <motion.h1
@@ -31,7 +43,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight text-foreground mb-6 leading-[1.1] max-w-5xl"
           >
-            No somos una agencia, somos tu <span className="text-primary italic">ventaja injusta.</span>
+            Tu sitio web tiene fugas de dinero.<br/>
+            <em className="text-primary not-italic italic">Aurora las encuentra hoy.</em>
           </motion.h1>
 
           <motion.p
@@ -40,26 +53,33 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed font-light"
           >
-            Estrategia, diseño y tecnología de clase mundial para fundadores que se niegan a ser ignorados.
+            Pega tu URL y nuestro agente IA audita SEO, velocidad, conversión, accesibilidad y diseño. Recibes un reporte accionable, sin tecnicismos, en 3 minutos.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+            className="w-full max-w-xl mx-auto"
           >
-            <Link href="#precios">
-              <Button size="lg" className="rounded-full h-14 px-8 text-lg group w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all duration-300">
-                Inicia tu transformación
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3">
+              <Input
+                type="url"
+                placeholder="https://tu-sitio.com"
+                required
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                className="h-16 text-lg rounded-full px-6 flex-1 shadow-sm border-border/50"
+              />
+              <Button size="lg" type="submit" className="rounded-full h-16 px-8 text-lg group w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all duration-300 whitespace-nowrap">
+                Auditar gratis
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-            </Link>
-            <Link href="#testimonios">
-              <Button size="lg" variant="outline" className="rounded-full h-14 px-8 text-lg w-full sm:w-auto">
-                Ver casos de éxito
-              </Button>
-            </Link>
+            </form>
+            <div className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Sin tarjeta. Sin instalación. Sin spam.</span>
+            </div>
           </motion.div>
 
           <motion.div
@@ -82,8 +102,16 @@ export function Hero() {
                 ))}
               </div>
               <p className="text-sm font-medium text-foreground">
-                <span className="font-bold">+12,500</span> fundadores ya confiaron
+                <span className="font-bold">+12,500</span> sitios auditados — 4.9/5
               </p>
+            </div>
+            
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-medium border border-destructive/20">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-destructive"></span>
+              </span>
+              Auditorías gratuitas limitadas este mes — quedan 47 cupos
             </div>
           </motion.div>
         </div>
