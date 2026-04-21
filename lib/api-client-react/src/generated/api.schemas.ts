@@ -8,3 +8,81 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ApiError {
+  error: string;
+}
+
+export interface CreateAuditBody {
+  /** @minLength 3 */
+  url: string;
+}
+
+export type AuditFindingSeverity =
+  (typeof AuditFindingSeverity)[keyof typeof AuditFindingSeverity];
+
+export const AuditFindingSeverity = {
+  critico: "critico",
+  alto: "alto",
+  medio: "medio",
+  bajo: "bajo",
+} as const;
+
+export type AuditFindingCategory =
+  (typeof AuditFindingCategory)[keyof typeof AuditFindingCategory];
+
+export const AuditFindingCategory = {
+  seo: "seo",
+  performance: "performance",
+  accesibilidad: "accesibilidad",
+  conversion: "conversion",
+  copy: "copy",
+  diseno: "diseno",
+  seguridad: "seguridad",
+} as const;
+
+export interface AuditFinding {
+  title: string;
+  description: string;
+  severity: AuditFindingSeverity;
+  category: AuditFindingCategory;
+  impact: string;
+  recommendation: string;
+}
+
+export interface AuditSignals {
+  statusCode: number;
+  responseTimeMs: number;
+  htmlBytes: number;
+  /** @nullable */
+  title: string | null;
+  /** @nullable */
+  description: string | null;
+  h1Count: number;
+  imgCount: number;
+  imgWithoutAlt: number;
+  linkCount: number;
+  hasViewport: boolean;
+  hasOgImage: boolean;
+  hasFavicon: boolean;
+  hasCanonical: boolean;
+  usesHttps: boolean;
+  scriptCount: number;
+  cssCount: number;
+  wordCount: number;
+}
+
+export interface Audit {
+  id: string;
+  url: string;
+  finalUrl: string;
+  scoreOverall: number;
+  scorePerformance: number;
+  scoreSeo: number;
+  scoreAccessibility: number;
+  scoreConversion: number;
+  summary: string;
+  findings: AuditFinding[];
+  signals: AuditSignals;
+  createdAt: string;
+}

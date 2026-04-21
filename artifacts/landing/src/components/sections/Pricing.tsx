@@ -5,57 +5,61 @@ import { Link } from "wouter";
 
 const plans = [
   {
-    name: "Auditoría Base",
-    price: "$999",
-    description: "Análisis profundo de tu presencia digital actual y plan de acción.",
+    name: "Auditoría Express",
+    price: "Gratis",
+    suffix: "",
+    description: "Analiza una URL ahora mismo y recibe tu reporte completo. Sin tarjeta.",
     features: [
-      "Auditoría UX/UI detallada",
-      "Análisis de competidores (Top 3)",
-      "Identificación de fugas de conversión",
-      "Roadmap estratégico a 90 días",
-      "Llamada de presentación (1 hr)"
+      "Auditoría de SEO, velocidad y accesibilidad",
+      "Análisis de copy y conversión",
+      "6 a 10 hallazgos priorizados con IA",
+      "Plan de acción accionable",
+      "1 sitio por mes",
     ],
     missing: [
-      "Implementación de diseño",
-      "Desarrollo frontend/backend",
-      "Soporte continuo"
+      "Auditorías ilimitadas",
+      "Comparativa con competencia",
+      "Seguimiento mensual",
     ],
-    cta: "Comenzar Auditoría",
-    popular: false
+    cta: "Auditar mi sitio",
+    popular: false,
   },
   {
-    name: "Transformación Total",
-    price: "$4,999",
-    description: "El paquete completo para empresas listas para dominar su mercado.",
+    name: "Pro",
+    price: "$199",
+    suffix: " MXN/mes",
+    description: "Para fundadoras y equipos pequeños que iteran cada semana.",
     features: [
-      "Todo lo de Auditoría Base",
-      "Rediseño completo de marca / UI",
-      "Desarrollo web premium optimizado",
-      "Integración de analíticas avanzadas",
-      "Copywriting estratégico",
-      "Animaciones y microinteracciones",
-      "Soporte post-lanzamiento (30 días)"
+      "Todo lo de Express",
+      "Auditorías ilimitadas",
+      "Hasta 5 sitios distintos",
+      "Comparativa con tus 3 principales competidores",
+      "Reporte PDF con tu marca",
+      "Historial y seguimiento mes a mes",
     ],
-    missing: [],
-    cta: "Agendar Llamada",
-    popular: true
+    missing: [
+      "Soporte por WhatsApp",
+    ],
+    cta: "Empezar Pro",
+    popular: true,
   },
   {
-    name: "Enterprise",
-    price: "A medida",
-    description: "Soluciones robustas para startups en etapa de crecimiento (Series A+).",
+    name: "Agencia",
+    price: "$799",
+    suffix: " MXN/mes",
+    description: "Para consultorías y agencias que auditan clientes cada semana.",
     features: [
-      "Todo lo de Transformación Total",
-      "Desarrollo de aplicaciones web complejas",
-      "Sistemas de diseño escalables",
-      "Equipo dedicado exclusivo",
-      "SLA garantizado",
-      "Consultoría estratégica continua"
+      "Todo lo de Pro",
+      "Sitios y usuarios ilimitados",
+      "Workspace por cliente",
+      "Soporte prioritario por WhatsApp",
+      "API para integraciones",
+      "White-label opcional",
     ],
     missing: [],
-    cta: "Contactar Ventas",
-    popular: false
-  }
+    cta: "Hablar con el equipo",
+    popular: false,
+  },
 ];
 
 export function Pricing() {
@@ -69,24 +73,24 @@ export function Pricing() {
             viewport={{ once: true }}
             className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-6"
           >
-            Inversión Transparente
+            Precios cordiales, hechos en México
           </motion.div>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6"
           >
-            Invierte en tu ventaja competitiva.
+            Empieza gratis. Crece cuando quieras.
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="text-lg text-muted-foreground max-w-2xl mx-auto"
           >
-            No somos baratos, y tampoco lo es el impacto que generamos. Un buen diseño no es un gasto, es un multiplicador de ingresos.
+            Tu primera auditoría es gratis y completa. Si te late, súbete a un plan que cabe en el presupuesto de cualquier negocio en LATAM.
           </motion.p>
         </div>
 
@@ -101,19 +105,20 @@ export function Pricing() {
               className={`relative bg-background rounded-3xl p-8 border ${
                 plan.popular ? "border-primary shadow-2xl scale-105 z-10 md:-mx-4" : "border-border/50 shadow-sm"
               }`}
+              data-testid={`card-plan-${i}`}
             >
               {plan.popular && (
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-bold shadow-lg">
-                  Más Elegido
+                  El que más eligen
                 </div>
               )}
-              
+
               <div className="mb-8">
                 <h3 className="text-2xl font-bold text-foreground mb-2">{plan.name}</h3>
-                <p className="text-muted-foreground text-sm mb-6 h-10">{plan.description}</p>
+                <p className="text-muted-foreground text-sm mb-6 h-12">{plan.description}</p>
                 <div className="flex items-baseline gap-1">
                   <span className="text-4xl font-serif font-bold text-foreground">{plan.price}</span>
-                  {plan.price !== "A medida" && <span className="text-muted-foreground">/proyecto</span>}
+                  {plan.suffix && <span className="text-muted-foreground">{plan.suffix}</span>}
                 </div>
               </div>
 
@@ -133,10 +138,11 @@ export function Pricing() {
               </div>
 
               <Link href="/">
-                <Button 
-                  size="lg" 
-                  variant={plan.popular ? "default" : "outline"} 
+                <Button
+                  size="lg"
+                  variant={plan.popular ? "default" : "outline"}
                   className={`w-full ${plan.popular ? "h-14 text-lg" : ""}`}
+                  data-testid={`button-plan-${i}`}
                 >
                   {plan.cta}
                 </Button>
@@ -144,6 +150,10 @@ export function Pricing() {
             </motion.div>
           ))}
         </div>
+
+        <p className="text-center text-sm text-muted-foreground mt-10">
+          Precios en pesos mexicanos. Facturamos con CFDI 4.0. Cancela cuando quieras, sin pretextos.
+        </p>
       </div>
     </section>
   );

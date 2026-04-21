@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: audits
+    description: Website audit operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /audits:
+    post:
+      operationId: createAudit
+      tags: [audits]
+      summary: Run a website audit
+      description: Fetches the URL, analyzes it, and returns an AI-generated audit report.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAuditBody"
+      responses:
+        "201":
+          description: Audit created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Could not analyze the URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /audits/{id}:
+    get:
+      operationId: getAudit
+      tags: [audits]
+      summary: Get an audit by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Audit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +90,143 @@ components:
           type: string
       required:
         - status
-
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    CreateAuditBody:
+      type: object
+      properties:
+        url:
+          type: string
+          minLength: 3
+      required:
+        - url
+    AuditFinding:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        severity:
+          type: string
+          enum: [critico, alto, medio, bajo]
+        category:
+          type: string
+          enum: [seo, performance, accesibilidad, conversion, copy, diseno, seguridad]
+        impact:
+          type: string
+        recommendation:
+          type: string
+      required:
+        - title
+        - description
+        - severity
+        - category
+        - impact
+        - recommendation
+    AuditSignals:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+        responseTimeMs:
+          type: integer
+        htmlBytes:
+          type: integer
+        title:
+          type:
+            - string
+            - "null"
+        description:
+          type:
+            - string
+            - "null"
+        h1Count:
+          type: integer
+        imgCount:
+          type: integer
+        imgWithoutAlt:
+          type: integer
+        linkCount:
+          type: integer
+        hasViewport:
+          type: boolean
+        hasOgImage:
+          type: boolean
+        hasFavicon:
+          type: boolean
+        hasCanonical:
+          type: boolean
+        usesHttps:
+          type: boolean
+        scriptCount:
+          type: integer
+        cssCount:
+          type: integer
+        wordCount:
+          type: integer
+      required:
+        - statusCode
+        - responseTimeMs
+        - htmlBytes
+        - title
+        - description
+        - h1Count
+        - imgCount
+        - imgWithoutAlt
+        - linkCount
+        - hasViewport
+        - hasOgImage
+        - hasFavicon
+        - hasCanonical
+        - usesHttps
+        - scriptCount
+        - cssCount
+        - wordCount
+    Audit:
+      type: object
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        finalUrl:
+          type: string
+        scoreOverall:
+          type: integer
+        scorePerformance:
+          type: integer
+        scoreSeo:
+          type: integer
+        scoreAccessibility:
+          type: integer
+        scoreConversion:
+          type: integer
+        summary:
+          type: string
+        findings:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuditFinding"
+        signals:
+          $ref: "#/components/schemas/AuditSignals"
+        createdAt:
+          type: string
+      required:
+        - id
+        - url
+        - finalUrl
+        - scoreOverall
+        - scorePerformance
+        - scoreSeo
+        - scoreAccessibility
+        - scoreConversion
+        - summary
+        - findings
+        - signals
+        - createdAt

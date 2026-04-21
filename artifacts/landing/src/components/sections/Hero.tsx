@@ -2,23 +2,38 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Star, ShieldCheck } from "lucide-react";
+import { ArrowRight, Star, ShieldCheck, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
+import { useCreateAudit } from "@workspace/api-client-react";
 
 export function Hero() {
   const [, setLocation] = useLocation();
   const [url, setUrl] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const createAudit = useCreateAudit();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (url.trim()) {
-      setLocation("/gracias");
-    }
+    if (!url.trim()) return;
+    setError(null);
+    createAudit.mutate(
+      { data: { url: url.trim() } },
+      {
+        onSuccess: (audit) => {
+          setLocation(`/gracias?id=${audit.id}`);
+        },
+        onError: (err) => {
+          const message = err instanceof Error ? err.message : "No pudimos analizar la URL";
+          setError(message);
+        },
+      },
+    );
   };
+
+  const isLoading = createAudit.isPending;
 
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden bg-background">
-      {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-[20%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/10 blur-[120px]" />
         <div className="absolute -bottom-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-chart-4/10 blur-[120px]" />
@@ -64,18 +79,38 @@ export function Hero() {
           >
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3">
               <Input
-                type="url"
-                placeholder="https://tu-sitio.com"
+                type="text"
+                placeholder="tu-sitio.com"
                 required
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
+                disabled={isLoading}
                 className="h-16 text-lg rounded-full px-6 flex-1 shadow-sm border-border/50"
+                data-testid="input-hero-url"
               />
-              <Button size="lg" type="submit" className="rounded-full h-16 px-8 text-lg group w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all duration-300 whitespace-nowrap">
-                Auditar gratis
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Button
+                size="lg"
+                type="submit"
+                disabled={isLoading}
+                className="rounded-full h-16 px-8 text-lg group w-full sm:w-auto shadow-lg hover:shadow-primary/25 transition-all duration-300 whitespace-nowrap"
+                data-testid="button-hero-audit"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 w-5 h-5 animate-spin" />
+                    Analizando...
+                  </>
+                ) : (
+                  <>
+                    Auditar gratis
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </Button>
             </form>
+            {error && (
+              <p className="mt-3 text-sm text-destructive" data-testid="text-hero-error">{error}</p>
+            )}
             <div className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="w-4 h-4" />
               <span>Sin tarjeta. Sin instalación. Sin spam.</span>
@@ -105,7 +140,7 @@ export function Hero() {
                 <span className="font-bold">+12,500</span> sitios auditados — 4.9/5
               </p>
             </div>
-            
+
             <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive text-xs font-medium border border-destructive/20">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75"></span>

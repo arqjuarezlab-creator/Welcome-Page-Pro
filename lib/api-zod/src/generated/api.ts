@@ -14,3 +14,70 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Fetches the URL, analyzes it, and returns an AI-generated audit report.
+ * @summary Run a website audit
+ */
+export const createAuditBodyUrlMin = 3;
+
+export const CreateAuditBody = zod.object({
+  url: zod.string().min(createAuditBodyUrlMin),
+});
+
+/**
+ * @summary Get an audit by ID
+ */
+export const GetAuditParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const GetAuditResponse = zod.object({
+  id: zod.string(),
+  url: zod.string(),
+  finalUrl: zod.string(),
+  scoreOverall: zod.number(),
+  scorePerformance: zod.number(),
+  scoreSeo: zod.number(),
+  scoreAccessibility: zod.number(),
+  scoreConversion: zod.number(),
+  summary: zod.string(),
+  findings: zod.array(
+    zod.object({
+      title: zod.string(),
+      description: zod.string(),
+      severity: zod.enum(["critico", "alto", "medio", "bajo"]),
+      category: zod.enum([
+        "seo",
+        "performance",
+        "accesibilidad",
+        "conversion",
+        "copy",
+        "diseno",
+        "seguridad",
+      ]),
+      impact: zod.string(),
+      recommendation: zod.string(),
+    }),
+  ),
+  signals: zod.object({
+    statusCode: zod.number(),
+    responseTimeMs: zod.number(),
+    htmlBytes: zod.number(),
+    title: zod.string().nullable(),
+    description: zod.string().nullable(),
+    h1Count: zod.number(),
+    imgCount: zod.number(),
+    imgWithoutAlt: zod.number(),
+    linkCount: zod.number(),
+    hasViewport: zod.boolean(),
+    hasOgImage: zod.boolean(),
+    hasFavicon: zod.boolean(),
+    hasCanonical: zod.boolean(),
+    usesHttps: zod.boolean(),
+    scriptCount: zod.number(),
+    cssCount: zod.number(),
+    wordCount: zod.number(),
+  }),
+  createdAt: zod.string(),
+});

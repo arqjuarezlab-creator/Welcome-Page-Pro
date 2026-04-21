@@ -6,4 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./apiError";
+export * from "./audit";
+export * from "./auditFinding";
+export * from "./auditFindingCategory";
+export * from "./auditFindingSeverity";
+export * from "./auditSignals";
+export * from "./createAuditBody";
 export * from "./healthStatus";
